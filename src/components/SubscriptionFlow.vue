@@ -19,7 +19,7 @@
       </div>
 
       <div v-if="loading" class="packages-list">
-        <div v-for="n in 2" :key="n" class="package-item loading-skeleton">
+        <div v-for="n in skeletonCount" :key="n" class="package-item loading-skeleton">
           <div class="package-header">
             <div class="skeleton-title"></div>
             <div class="skeleton-badge"></div>
@@ -251,10 +251,32 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, inject, onMounted } from 'vue'
 import OtpInput from './OtpInput.vue'
 import stripeService from '../services/stripe.js'
 import supabase from '../services/supabase.js'
+
+// Embed options provided by widget.js/main.js (read from data-* attributes on the container)
+const paywallConfig = inject('paywallConfig', {})
+
+// data-plans="monthly" | "yearly" | "monthly,yearly" — limits which durations are shown.
+// Returns null (no filtering) when the attribute is absent or has no valid values.
+const parseAllowedPlanTypes = (value) => {
+  if (!value) return null
+  const planTypes = value
+    .toLowerCase()
+    .split(',')
+    .map(part => part.trim())
+    .map(part => {
+      if (part === 'monthly' || part === 'month') return 'monthly'
+      if (part === 'yearly' || part === 'annual' || part === 'year') return 'annual'
+      return null
+    })
+    .filter(Boolean)
+  return planTypes.length > 0 ? planTypes : null
+}
+const allowedPlanTypes = parseAllowedPlanTypes(paywallConfig.plans)
+const skeletonCount = allowedPlanTypes ? allowedPlanTypes.length : 2
 
 // Active promotion — set to null to disable
 const activePromo = ref({
@@ -292,7 +314,7 @@ const loadOfferings = async () => {
     
     if (pricesData?.prices && pricesData.prices.length > 0) {
       // Convert Stripe prices to package format
-      packages.value = pricesData.prices.map(price => ({
+      const mappedPackages = pricesData.prices.map(price => ({
         id: price.id,
         identifier: price.id,
         priceId: price.id,
@@ -303,6 +325,9 @@ const loadOfferings = async () => {
         formattedAmount: price.formattedAmount,
         planType: price.interval === 'month' ? 'monthly' : price.interval === 'year' ? 'annual' : 'other'
       }))
+      packages.value = allowedPlanTypes
+        ? mappedPackages.filter(pkg => allowedPlanTypes.includes(pkg.planType))
+        : mappedPackages
     } else {
       packages.value = []
     }

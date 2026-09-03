@@ -68,4 +68,15 @@ After deployment, embed the widget on any website:
 </script>
 ```
 
+### Widget options
+
+Set these as `data-*` attributes on the container element (works with both auto and manual initialization):
+
+- `data-plans` — which subscription durations to show: `monthly`, `yearly`, or `monthly,yearly`. Omit to show all available plans.
+
+```html
+<!-- Only show the yearly plan -->
+<div data-daily-breathing-paywall="paywall-container" data-plans="yearly"></div>
+```
+
 See `embed-example.html` for a complete example.

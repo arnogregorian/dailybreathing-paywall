@@ -12,11 +12,12 @@
   <h1>My Website</h1>
   
   <!-- Option 1: Auto-initialize with data attribute -->
-  <div data-daily-breathing-paywall="paywall-container"></div>
-  
-  <!-- Option 2: Manual initialization -->
-  <!-- 
-  <div id="my-paywall"></div>
+  <!-- Optional: data-plans="monthly" | "yearly" | "monthly,yearly" limits which durations are shown (default: all) -->
+  <div data-daily-breathing-paywall="paywall-container" data-plans="monthly,yearly"></div>
+
+  <!-- Option 2: Manual initialization (data-plans works here too) -->
+  <!--
+  <div id="my-paywall" data-plans="yearly"></div>
   <script>
     window.initDailyBreathingPaywall('my-paywall');
   </script>

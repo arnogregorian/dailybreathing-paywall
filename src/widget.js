@@ -18,8 +18,11 @@ window.initDailyBreathingPaywall = function(containerId = 'daily-breathing-paywa
     document.body.appendChild(container)
   }
 
-  // Create and mount Vue app
+  // Create and mount Vue app, passing embed options read from the container element
   const app = createApp(App)
+  app.provide('paywallConfig', {
+    plans: container.getAttribute('data-plans')
+  })
   app.mount(container)
   
   window._dailyBreathingPaywallInitialized = true
