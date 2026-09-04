@@ -73,10 +73,20 @@ After deployment, embed the widget on any website:
 Set these as `data-*` attributes on the container element (works with both auto and manual initialization):
 
 - `data-plans` — which subscription durations to show: `monthly`, `yearly`, or `monthly,yearly`. Omit to show all available plans.
+- `data-promo-id` — Stripe promotion code ID (`promo_...`, found under Product catalog → Coupons → your coupon → Promotion codes) to apply automatically at checkout. Omit for no promotion.
+- `data-promo-code` — the human-readable promo code (e.g. `WINBACK50`) to show in the banner. Display only; optional.
+- `data-promo-percent` — the discount percentage (e.g. `50`) used to show strikethrough prices and "X% off" in the banner. Display only; optional.
 
 ```html
 <!-- Only show the yearly plan -->
 <div data-daily-breathing-paywall="paywall-container" data-plans="yearly"></div>
+
+<!-- Yearly plan with the WINBACK50 promotion applied at checkout -->
+<div data-daily-breathing-paywall="paywall-container"
+     data-plans="yearly"
+     data-promo-id="promo_1UBJ5pBZoGV3errSxYwbYRIW"
+     data-promo-code="WINBACK50"
+     data-promo-percent="50"></div>
 ```
 
 See `embed-example.html` for a complete example.

@@ -5,8 +5,8 @@
       <h2>Choose Your Plan</h2>
 
       <div v-if="activePromo" class="promo-banner">
-        <span class="promo-tag">{{ activePromo.code }}</span>
-        <span class="promo-text">{{ activePromo.discountPercent }}% off applied automatically at checkout</span>
+        <span v-if="activePromo.code" class="promo-tag">{{ activePromo.code }}</span>
+        <span class="promo-text">{{ activePromo.discountPercent ? activePromo.discountPercent + '% off' : 'Discount' }} applied automatically at checkout</span>
       </div>
 
       <div v-if="error">
@@ -48,7 +48,7 @@
             <div class="package-left">
               <h3 class="package-title">{{ isAnnualPackage(pkg) ? 'Yearly' : 'Monthly' }}</h3>
               <div class="package-price-line">
-                <template v-if="activePromo">
+                <template v-if="activePromo && activePromo.discountPercent">
                   <span class="price-original">{{ formatPrice(pkg) }}</span>
                   <span class="price-discounted">{{ formatDiscountedPrice(pkg) }}</span>
                 </template>
@@ -183,8 +183,8 @@
       <div v-else class="select-plan-block">
         <h2>Select a Plan</h2>
         <div v-if="activePromo" class="promo-banner">
-          <span class="promo-tag">{{ activePromo.code }}</span>
-          <span class="promo-text">{{ activePromo.discountPercent }}% off applied automatically at checkout</span>
+          <span v-if="activePromo.code" class="promo-tag">{{ activePromo.code }}</span>
+          <span class="promo-text">{{ activePromo.discountPercent ? activePromo.discountPercent + '% off' : 'Discount' }} applied automatically at checkout</span>
         </div>
         <p>Choose a subscription plan, then click the button below to go to checkout.</p>
         <div class="packages-list">
@@ -206,7 +206,7 @@
               <div class="package-left">
                 <h3 class="package-title">{{ isAnnualPackage(pkg) ? 'Yearly' : 'Monthly' }}</h3>
                 <div class="package-price-line">
-                  <template v-if="activePromo">
+                  <template v-if="activePromo && activePromo.discountPercent">
                     <span class="price-original">{{ formatPrice(pkg) }}</span>
                     <span class="price-discounted">{{ formatDiscountedPrice(pkg) }}</span>
                   </template>
@@ -278,12 +278,20 @@ const parseAllowedPlanTypes = (value) => {
 const allowedPlanTypes = parseAllowedPlanTypes(paywallConfig.plans)
 const skeletonCount = allowedPlanTypes ? allowedPlanTypes.length : 2
 
-// Active promotion — set to null to disable
-const activePromo = ref({
-  code: 'BREATHE20',
-  promotionCodeId: 'promo_1TBgbqBZoGV3errSU8HsruRV',
-  discountPercent: 20
-})
+// Active promotion, from data-promo-* attributes on the embed container.
+// data-promo-id (Stripe promotion code ID, e.g. promo_...) is required and is what
+// gets applied at checkout; data-promo-code and data-promo-percent only drive the
+// banner and strikethrough prices. No attributes = no promo.
+const parsePromo = (config) => {
+  if (!config.promoId) return null
+  const percent = Number(config.promoPercent)
+  return {
+    code: config.promoCode || null,
+    promotionCodeId: config.promoId,
+    discountPercent: percent > 0 ? percent : null
+  }
+}
+const activePromo = ref(parsePromo(paywallConfig))
 
 const loading = ref(true)
 const error = ref(null)
@@ -588,7 +596,7 @@ const formatPrice = (pkg) => {
 }
 
 const formatDiscountedPrice = (pkg) => {
-  if (!activePromo.value || !pkg.amount) return formatPrice(pkg)
+  if (!activePromo.value?.discountPercent || !pkg.amount) return formatPrice(pkg)
   const discounted = pkg.amount * (1 - activePromo.value.discountPercent / 100)
   return new Intl.NumberFormat('de-DE', {
     style: 'currency',

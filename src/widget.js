@@ -21,7 +21,10 @@ window.initDailyBreathingPaywall = function(containerId = 'daily-breathing-paywa
   // Create and mount Vue app, passing embed options read from the container element
   const app = createApp(App)
   app.provide('paywallConfig', {
-    plans: container.getAttribute('data-plans')
+    plans: container.getAttribute('data-plans'),
+    promoId: container.getAttribute('data-promo-id'),
+    promoCode: container.getAttribute('data-promo-code'),
+    promoPercent: container.getAttribute('data-promo-percent')
   })
   app.mount(container)
   

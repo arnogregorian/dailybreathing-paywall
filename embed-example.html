@@ -13,11 +13,16 @@
   
   <!-- Option 1: Auto-initialize with data attribute -->
   <!-- Optional: data-plans="monthly" | "yearly" | "monthly,yearly" limits which durations are shown (default: all) -->
+  <!-- Optional: data-promo-id (Stripe promo_... ID, applied at checkout), data-promo-code + data-promo-percent (display only) -->
   <div data-daily-breathing-paywall="paywall-container" data-plans="monthly,yearly"></div>
 
-  <!-- Option 2: Manual initialization (data-plans works here too) -->
+  <!-- Option 2: Manual initialization (data-* options work here too) -->
   <!--
-  <div id="my-paywall" data-plans="yearly"></div>
+  <div id="my-paywall"
+       data-plans="yearly"
+       data-promo-id="promo_1UBJ5pBZoGV3errSxYwbYRIW"
+       data-promo-code="WINBACK50"
+       data-promo-percent="50"></div>
   <script>
     window.initDailyBreathingPaywall('my-paywall');
   </script>

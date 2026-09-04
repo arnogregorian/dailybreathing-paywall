@@ -17,7 +17,7 @@ There are no tests and no linter configured.
 
 An embeddable subscription paywall widget for daily-breathing.com. Vue 3 + Vite, deployed on Vercel at `https://web-paywall.vercel.app`. Third-party sites embed it by loading `paywall.js`/`paywall.css` and placing a `<div data-daily-breathing-paywall="...">` (auto-init) or calling `window.initDailyBreathingPaywall(containerId)` (manual init). `vercel.json` sets `Access-Control-Allow-Origin: *` so the bundle can be loaded cross-origin.
 
-Embed options are read from `data-*` attributes on the container element and passed to the Vue app via `provide('paywallConfig', ...)` in `widget.js` (and `main.js` for dev). Currently: `data-plans="monthly" | "yearly" | "monthly,yearly"` filters which durations `SubscriptionFlow.vue` shows (absent = show all). New embed options should follow this same attribute → provide/inject pattern.
+Embed options are read from `data-*` attributes on the container element and passed to the Vue app via `provide('paywallConfig', ...)` in `widget.js` (and `main.js` for dev). Currently: `data-plans="monthly" | "yearly" | "monthly,yearly"` filters which durations `SubscriptionFlow.vue` shows (absent = show all), and `data-promo-id` (Stripe promotion code ID, applied at checkout) + `data-promo-code`/`data-promo-percent` (display only) configure the promotion (absent = no promo). New embed options should follow this same attribute → provide/inject pattern.
 
 ## Architecture
 
@@ -31,8 +31,8 @@ Embed options are read from `data-*` attributes on the container element and pas
 
 **Hardcoded business config:**
 - Stripe product ID: `productId` in `src/services/stripe.js`
-- Active promotion (code, promotion code ID, discount %): `activePromo` ref at the top of `SubscriptionFlow.vue`'s script — set to `null` to disable
 - Success/cancel URLs point to `daily-breathing.com/welcome/` and `/register`
+- Promotions are NOT hardcoded (anymore): they come from `data-promo-*` embed attributes (see above). Keep it that way — a hardcoded promo once went stale, got deployed months later alongside an unrelated change, and broke checkout on every embedding page because Stripe rejected the expired promotion code ID.
 
 **Environment variables** (see `.env.example`, which is authoritative): `VITE_STRIPE_PUBLISHABLE_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
 
