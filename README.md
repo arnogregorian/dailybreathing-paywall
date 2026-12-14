@@ -90,3 +90,11 @@ Set these as `data-*` attributes on the container element (works with both auto 
 ```
 
 See `embed-example.html` for a complete example.
+
+## Company codes (Daily Breathing for Teams)
+
+Below the plans is a link "Do you have a company code?". An employee enters the code, proves their email address with a 6-digit code, and gets Premium for a fixed number of days without a price or a payment card. It stops by itself.
+
+`/register?team=CODE` opens this screen with the code filled in, so a company can share one link. The texts are Dutch when the browser is set to Dutch, otherwise English.
+
+All rules (valid, expired, full, work email only, once per account) live in the Supabase edge function `start-teams-pilot`, which must be deployed before this screen works. How to set up a code in Stripe is described at the top of that function.
