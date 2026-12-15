@@ -38,6 +38,7 @@ const en = {
     already_used: 'You have already used this code.',
     already_active: 'You already have access through your employer that runs at least as long.',
     already_subscribed: 'You already have your own subscription. Email us at hello@daily-breathing.com to switch.',
+    already_premium: 'You already have Premium, so you don\'t need this code. Questions? Email us at hello@daily-breathing.com.',
     otp: 'That code is incorrect or has expired. Try again.',
     send: 'We could not send the email. Wait a minute and try again.',
     generic: 'Something went wrong. Please try again.'
@@ -84,6 +85,7 @@ const nl = {
     already_used: 'Je hebt deze code al gebruikt.',
     already_active: 'Je hebt via je werkgever al toegang die minstens zo lang loopt.',
     already_subscribed: 'Je hebt al een eigen abonnement. Mail naar hello@daily-breathing.com om over te stappen.',
+    already_premium: 'Je hebt al Premium, dus je hebt deze code niet nodig. Vragen? Mail naar hello@daily-breathing.com.',
     otp: 'Deze code klopt niet of is verlopen. Probeer het opnieuw.',
     send: 'De e-mail kon niet worden verstuurd. Wacht een minuut en probeer het opnieuw.',
     generic: 'Er ging iets mis. Probeer het opnieuw.'

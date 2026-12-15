@@ -130,7 +130,7 @@ const CODE_REASONS = ['invalid_code', 'expired', 'full']
 
 const showRefusal = (reason) => {
   if (CODE_REASONS.includes(reason)) goTo('code')
-  else if (reason !== 'already_used' && reason !== 'already_active') goTo('details')
+  else if (!['already_used', 'already_active', 'already_premium'].includes(reason)) goTo('details')
   error.value = t.errors[reason] || t.errors.generic
 }
 
