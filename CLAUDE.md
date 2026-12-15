@@ -25,7 +25,9 @@ Embed options are read from `data-*` attributes on the container element and pas
 - `src/main.js` — dev only; mounts the app on `#app` in `index.html`.
 - `src/widget.js` — the production build entry (`vite.config.js` lib mode, IIFE format). Defines `window.initDailyBreathingPaywall`, auto-initializes on `[data-daily-breathing-paywall]` elements, and uses a MutationObserver + retries to handle containers added after load. A global `window._dailyBreathingPaywallInitialized` flag prevents double-mounting.
 
-**UI flow:** `App.vue` is a thin wrapper around `SubscriptionFlow.vue`, which contains essentially the whole product: plan selection → account creation (Supabase signUp with an auto-generated password) or OTP email sign-in (`OtpInput.vue`) → Stripe Checkout redirect. Returning from checkout is detected via `?checkout=success|cancel` URL params in `onMounted`. `Paywall.vue` is an older, unused variant (nothing imports it).
+**UI flow:** `SubscriptionFlow.vue` contains essentially the whole product: plan selection → account creation (Supabase signUp with an auto-generated password) or OTP email sign-in (`OtpInput.vue`) → Stripe Checkout redirect. Returning from checkout is detected via `?checkout=success|cancel` URL params in `onMounted`. `Paywall.vue` is an older, unused variant (nothing imports it).
+
+**Company codes (Teams):** `App.vue` switches between `SubscriptionFlow.vue` and `TeamsFlow.vue` (link below the plans, or `?team=CODE`). `TeamsFlow.vue` always signs in with an emailed 6-digit code, also for new accounts, because the backend only accepts a login that proved the mailbox. It never touches Stripe Checkout: `src/services/teams.js` calls the `start-teams-pilot` edge function, which holds all rules. Texts (NL/EN) are in `src/teamsTexts.js`. Never route an invalid company code to the normal checkout.
 
 **Backend is entirely Supabase Edge Functions** (not in this repo), invoked via `supabase.functions.invoke` from `src/services/stripe.js`: `get-stripe-prices`, `create-stripe-checkout-session`, `create-stripe-portal-session`, `get-stripe-subscription`. Checkout requires an authenticated Supabase session.
 
